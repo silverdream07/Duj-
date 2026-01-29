@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dujā… Be My Valentine 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffe6e6, #ffccd5, #ffb3c6);
+      font-family: 'Georgia', serif;
+      color: #c71585;
+      text-align: center;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .heart {
+      font-size: 140px;
+      animation: beat 1.2s infinite ease-in-out;
+      margin: 10px 0;
+      text-shadow: 0 0 25px rgba(255, 105, 180, 0.8);
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+    }
+
+    h2 {
+      font-size: 3.2em;
+      margin: 5px 0;
+      animation: fadeIn 1.8s forwards;
+    }
+
+    p {
+      font-size: 1.6em;
+      margin: 10px 0;
+      animation: fadeIn 2.5s forwards;
+    }
+
+    .signature {
+      font-size: 1.4em;
+      font-style: italic;
+      color: #db7093;
+      margin-top: 25px;
+    }
+
+    .buttons {
+      margin-top: 30px;
+      display: flex;
+      gap: 25px;
+      position: relative;
+    }
+
+    button {
+      padding: 15px 35px;
+      font-size: 1.4em;
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #noBtn {
+      background: #f8a1b4;
+      color: #7a003c;
+      position: relative;
+    }
+
+    .tease {
+      margin-top: 18px;
+      font-size: 1.4em;
+      color: #a0004f;
+      min-height: 1.5em;
+      transition: opacity 0.3s ease;
+    }
+
+    .final-message {
+      font-size: 2.2em;
+      color: #b30059;
+      margin-top: 25px;
+      display: none;
+      animation: fadeIn 1.5s forwards;
+    }
+
+    .float-heart {
+      position: absolute;
+      font-size: 28px;
+      opacity: 0.6;
+      animation: float 12s infinite linear;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.8; }
+      100% { transform: translateY(-150vh) rotate(360deg); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating hearts -->
+  <div class="float-heart" style="left:15%; animation-delay:0s;">💗</div>
+  <div class="float-heart" style="left:35%; animation-delay:3s;">💖</div>
+  <div class="float-heart" style="left:55%; animation-delay:1s;">💕</div>
+  <div class="float-heart" style="left:75%; animation-delay:4s;">💞</div>
+
+  <!-- Sounds -->
+  <audio id="heartbeat" src="https://cdn.pixabay.com/audio/2022/03/15/audio_7c1c7c39a2.mp3" loop></audio>
+  <audio id="chime" src="https://cdn.pixabay.com/audio/2022/08/26/audio_3b0d3cfa46.mp3"></audio>
+
+  <div class="heart">❤️</div>
+  <h2>Dujā…</h2>
+  <p>Will you be my Valentine?</p>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 🙃</button>
+  </div>
+
+  <div class="tease" id="teaseText"></div>
+
+  <div class="final-message" id="finalMessage">
+    I knew it. Some things are inevitable. 💍💖<br>
+    Happy Valentine’s Day, my love.
+  </div>
+
+  <p class="signature">— Silver</p>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const teaseText = document.getElementById("teaseText");
+    const finalMessage = document.getElementById("finalMessage");
+
+    const heartbeat = document.getElementById("heartbeat");
+    const chime = document.getElementById("chime");
+
+    const teasers = [
+      "Really? 👀",
+      "Try again 😌",
+      "That button is lying to you 😏",
+      "Be serious, Dujā 💕",
+      "Your heart knows better 💗",
+      "At this point you’re flirting 😌",
+      "Okay… now you’re just delaying the inevitable 😏"
+    ];
+
+    let noClicks = 0;
+
+    // Start heartbeat on first interaction
+    document.body.addEventListener("click", () => {
+      heartbeat.play().catch(()=>{});
+    }, { once: true });
+
+    noBtn.addEventListener("click", () => {
+      noClicks++;
+
+      teaseText.textContent = teasers[noClicks - 1] || "";
+      teaseText.style.opacity = 1;
+
+      // Move & shrink NO
+      const randomX = Math.random() * 220 - 110;
+      const randomY = Math.random() * 140 - 70;
+      const scale = 1 - noClicks * 0.12;
+
+      noBtn.style.transform = `translate(${randomX}px, ${randomY}px) scale(${scale})`;
+
+      // Grow YES
+      yesBtn.style.transform = `scale(${1 + noClicks * 0.15})`;
+
+      if (noClicks >= 7) {
+        noBtn.style.display = "none";
+        teaseText.textContent = "There we go 😌💖";
+      }
+    });
+
+    yesBtn.addEventListener("click", () => {
+      heartbeat.pause();
+      chime.play();
+
+      yesBtn.style.display = "none";
+      noBtn.style.display = "none";
+      teaseText.style.display = "none";
+      finalMessage.style.display = "block";
+    });
+  </script>
+
+</body>
+</html>
